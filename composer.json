@@ -23,6 +23,7 @@
         "se7enxweb/ezstarrating": "~6.0.16"
     },
     "extra": {
+        "exponential": { "status": "supported" },
         "exponential-extension-name": "ezdemo",
         "ezpublish-legacy-extension-name": "ezdemo"
     }
