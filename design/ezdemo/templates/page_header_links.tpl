@@ -3,7 +3,7 @@
 <ul class="ed-userbar">
     <li><a href={concat( '/content/view/sitemap/', $pagedata.root_node )|ezurl}>{'Site map'|i18n( 'design/ezdemo/pagelayout' )}</a></li>
     {if $basket_is_empty|not()}
-    <li><a href={'/shop/basket/'|ezurl}>{'Shopping basket'|i18n( 'design/ezdemo/pagelayout' )}</a></li>
+    <li><a href={concat( '/shop/', cond( ezini_hasvariable( 'BasketSettings', 'BasketViewName', 'shop.ini' ), ezini( 'BasketSettings', 'BasketViewName', 'shop.ini' ), 'basket' ), '/' )|ezurl}>{'Shopping basket'|i18n( 'design/ezdemo/pagelayout' )}</a></li>
     {/if}
 {if $current_user.is_logged_in}
     <li><a href={'/user/edit/'|ezurl}>{'My profile'|i18n( 'design/ezdemo/pagelayout' )}</a></li>
