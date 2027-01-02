@@ -21,6 +21,8 @@ class ezDemoUnknownContentTypeTest extends ezpDatabaseTestCase
     protected function setUp(): void
     {
         parent::setUp();
+        // A failed statement is an exception that the test shows; in a transaction the kernel would end the run
+        eZDB::instance()->setErrorHandling( eZDB::ERROR_HANDLING_EXCEPTIONS );
         expDegradedRender::reset();
     }
 
